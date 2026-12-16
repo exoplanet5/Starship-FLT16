@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "default_profile": "starship-275",
+  "supported_families": [
+    "retrograde",
+    "polar",
+    "sso",
+    "low-inclination"
+  ],
+  "profiles": [
+    {
+      "id": "starship-275",
+      "label": "Starship · 275 km · 30.5°",
+      "family": "low-inclination",
+      "default_mission": "flt16-rtls",
+      "missions": [
+        {
+          "id": "flt16-rtls",
+          "label": "Flight 16 · ship catch at Starbase",
+          "file": "data/flt16-rtls.json"
+        },
+        {
+          "id": "flt16-indian",
+          "label": "Contingency · no insertion, Indian Ocean",
+          "file": "data/flt16-indian.json"
+        },
+        {
+          "id": "flt16-hawaii-early",
+          "label": "Contingency · early return, N Pacific (orbit 2)",
+          "file": "data/flt16-hawaii-early.json"
+        },
+        {
+          "id": "flt16-chile",
+          "label": "Contingency · mid-mission, W of Chile (orbit 7)",
+          "file": "data/flt16-chile.json"
+        },
+        {
+          "id": "flt16-hawaii-late",
+          "label": "Contingency · late return, N Pacific (orbit 16)",
+          "file": "data/flt16-hawaii-late.json"
+        }
+      ]
+    }
+  ]
+}

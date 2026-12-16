@@ -1,0 +1,67 @@
+solving nominal ...
+    start [6.66e-02 1.95e+01 1.40e-03] -> [6.921000e-02 1.912709e+01 1.750000e-03] resid [N km, E km, s] [ 0. -0. -0.]
+    start [6.0e-02 2.5e+01 1.0e-03] -> [6.921000e-02 1.912709e+01 1.750000e-03] resid [N km, E km, s] [-0.  0.  0.]
+  nominal: {'dv': 0.0692103936015459, 'sigma': 19.127091235346803, 't_rev': 1000000000.0, 't_burn': 77727.0, 'lb_dur': 18.0, 'period_scale': 0.0017541068921855356}
+solving nominal, corridor stage ...
+    start [6.9000e-02 1.1000e+01 2.7000e+01 8.0301e+04] -> dv 69.372 m/s bank 8.79 -> 26.54 at T+22:18:14; catch +0.001 s, routed distance +0.004 km, corridor offsets [-15 -13 -13  -8  -4  -2   0   9   3   5   4   2   3   2   5   6   4   1
+  -3  -7] km, cost 8.10
+    start [6.9000e-02 7.0000e+00 2.6000e+01 8.0191e+04] -> dv 69.355 m/s bank 7.05 -> 26.29 at T+22:17:29; catch +0.003 s, routed distance +0.002 km, corridor offsets [-11  -9  -9  -5  -1   1   2  11   5   6   5   3   4   2   5   6   3   0
+  -4  -9] km, cost 8.61
+  nominal: {'dv': 0.06937207027940483, 'sigma': 8.787807655289274, 't_rev': 80294.1334458284, 't_burn': 77727.0, 'lb_dur': 18.0, 'period_scale': 0.0017541068921855356, 'sigma2': 26.53539684049025, 'direct': {'dv': 0.0692103936015459, 'sigma': 19.127091235346803}}
+solving hawaii1 ...
+    start [ 0.07  19.373] -> [ 0.0706 18.4478] miss [-0.  0.] km
+    start [ 0.06 25.  ] -> [ 0.0706 18.4478] miss [-0.  0.] km
+  hawaii1: {'dv': 0.07063156121098638, 'sigma': 18.447764691877516, 't_rev': 1000000000.0, 't_burn': 7948.0, 'lb_dur': 19.0}
+solving chile ...
+    start [0.069 0.   ] -> [0.0709 0.3614] miss [-0. -0.] km
+    start [  0.065 -15.   ] -> [0.0709 0.3614] miss [ 0. -0.] km
+  chile: {'dv': 0.07092933716077995, 'sigma': 0.36141932916836117, 't_rev': 1000000000.0, 't_burn': 31966.0, 'lb_dur': 19.0}
+solving hawaii2 ...
+    start [8.2742444e+04 2.0000000e+01] -> [8.2637363e+04 1.8975300e+01] miss [-0. -0.] km
+    start [8.2862444e+04 2.5000000e+01] -> [8.26373634e+04 1.89753000e+01] miss [-0.  0.] km
+  hawaii2: {'dv': 0.069, 'sigma': 18.975302807409356, 't_rev': 1000000000.0, 't_burn': 82637.36303023384, 'lb_dur': 19.0}
+solving indian ...
+    start [  60. 2900.] -> [  76.1955 3596.1523] miss [-342.08   52.67] km
+    start [  75. 3100.] -> [  75.6591 3077.1154] miss [-0.  0.] km
+  indian: {'dv': 0.0, 'sigma': 75.65913802288098, 't_rev': 3077.115400779701, 't_burn': 1000000000.0, 'lb_dur': 19.0, 'beta': 463.81159711478665, 'target': [-21.374278054764165, np.float64(84.93333333333334)]}
+  sampled nominal: 1702 pts, splash T+22:32:09
+  sampled hawaii1: 1680 pts, splash T+03:08:25
+  sampled chile: 1708 pts, splash T+09:49:40
+  sampled hawaii2: 1684 pts, splash T+23:53:23
+  sampled indian: 1466 pts, splash T+00:56:57
+nominal  dv  69.4 m/s bank    8.8 deg then 26.5 deg from T+22:18:14 period scale +0.00175 (T_nodal 89.591 min) rev - | burn T+21:35:27 @ -30.6,76.1 | 120 km T+22:01:52 @ 7.5,174.4 | peak heat T+22:17:09 72.5 km | max 1.77 g T+22:28:10 | M5 T+22:27:53 transonic T+22:29:35 subsonic T+22:29:47 LB T+22:31:51 | end T+22:32:09 @ 25.997,-97.158 in zone True
+          altitude at the official entry T+22:10:01: 81.4 km
+          in LNM 60401 from T+22:27:33 (43 km) to T+22:32:09; window 1923-2229Z = T+22:23:00-T+25:29:00 after a 21:00Z launch, T+21:08:00-T+24:14:00 after a 22:15Z launch
+          near Lihue (Kauai)              77.1 km at T+22:09:13  alt 79.8 km
+          near Honolulu                   53.4 km at T+22:09:29  alt 80.2 km
+          near Hilo                      327.2 km at T+22:09:57  alt 81.2 km
+          near Hermosillo                 94.3 km at T+22:21:33  alt 64.9 km
+          near Chihuahua                  77.8 km at T+22:23:09  alt 61.7 km
+          near Ciudad Juarez / El Paso   255.6 km at T+22:22:47  alt 62.2 km
+          near Monterrey                 250.8 km at T+22:25:57  alt 51.3 km
+          near Laredo                     31.3 km at T+22:25:59  alt 51.2 km
+          near Monclova                  154.4 km at T+22:25:09  alt 54.9 km
+          near Reynosa / McAllen         108.9 km at T+22:27:27  alt 44.0 km
+          near Harlingen                  58.2 km at T+22:32:09  alt 0.0 km
+          near Brownsville                35.8 km at T+22:32:09  alt 0.0 km
+          near South Padre Island         11.4 km at T+22:29:37  alt 22.2 km
+          near Corpus Christi             93.5 km at T+22:26:59  alt 46.6 km
+          near Raymondville               42.3 km at T+22:27:31  alt 43.7 km
+          near Port Mansfield             11.1 km at T+22:27:41  alt 42.7 km
+          near Piedras Negras / Eagle Pass   63.0 km at T+22:25:17  alt 54.3 km
+          near Nuevo Laredo               33.8 km at T+22:25:59  alt 51.2 km
+          near Ojinaga / Presidio         56.6 km at T+22:23:39  alt 60.6 km
+hawaii1  dv  70.6 m/s bank   18.4 deg rev - | burn T+02:12:28 @ -30.5,21.6 | 120 km T+02:38:34 @ 10.2,116.9 | peak heat T+02:53:21 71.6 km | max 1.7 g T+03:04:31 | M5 T+03:04:06 transonic T+03:05:51 subsonic T+03:06:03 LB T+03:08:06 | end T+03:08:25 @ 25.499,-155.428 in zone True
+          in HYDROPAC 3711/26 from T+02:46:06 (79 km) to T+03:08:25; window 2345-0316Z = T+02:45:00-T+06:16:00 after a 21:00Z launch, T+01:30:00-T+05:01:00 after a 22:15Z launch
+chile    dv  70.9 m/s bank    0.4 deg rev - | burn T+08:52:46 @ 30.4,85.8 | 120 km T+09:18:46 @ -4.3,-175.9 | peak heat T+09:33:39 72.3 km | max 1.64 g T+09:45:39 | M5 T+09:45:18 transonic T+09:47:05 subsonic T+09:47:18 LB T+09:49:21 | end T+09:49:40 @ -29.900,-86.900 in zone True
+          in NAVAREA XIV 358/26 from T+09:26:30 (81 km) to T+09:49:40; window 0627-0952Z = T+09:27:00-T+12:52:00 after a 21:00Z launch, T+08:12:00-T+11:37:00 after a 22:15Z launch
+hawaii2  dv  69.0 m/s bank   19.0 deg rev - | burn T+22:57:17 @ -25.3,20.4 | 120 km T+23:23:40 @ -8.3,126.3 | peak heat T+23:38:19 71.5 km | max 1.7 g T+23:49:29 | M5 T+23:49:03 transonic T+23:50:48 subsonic T+23:51:01 LB T+23:53:04 | end T+23:53:23 @ 25.499,-155.428 in zone True
+          in LNM 59523 from T+23:31:55 (81 km) to T+23:53:23; window 2032-0316Z = T+23:32:00-T+30:16:00 after a 21:00Z launch, T+22:17:00-T+29:01:00 after a 22:15Z launch
+indian   dv   0.0 m/s bank   75.7 deg rev T+00:51:17 | burn - @ 20.9,-82.4 | 120 km T+00:45:30 @ -29.4,56.2 | peak heat T+00:50:26 58.7 km | max 4.13 g T+00:53:44 | M5 T+00:53:47 transonic T+00:54:46 subsonic T+00:54:59 LB T+00:56:38 | end T+00:56:57 @ -21.374,84.933 in zone True
+          in HYDROPAC 3710/26 from T+00:49:04 (73 km) to T+00:56:57; window 2108-2330Z = T+00:08:00-T+02:30:00 after a 21:00Z launch, T+-2:53:00-T+01:15:00 after a 22:15Z launch
+nominal in NOTAM B4288/26 C2 from T+22:19:01 (-120.04, 30.08, 72 km) to T+22:22:13 (-108.67, 29.70, 63 km); window 1911-2229Z = T+22:11:00-T+25:29:00 after a 21:00Z launch, T+20:56:00-T+24:14:00 after a 22:15Z launch
+nominal in NOTAM B4288/26 C3 from T+22:22:15 (-108.56, 29.69, 63 km) to T+22:25:39 (-99.98, 27.95, 53 km); window 1911-2229Z = T+22:11:00-T+25:29:00 after a 21:00Z launch, T+20:56:00-T+24:14:00 after a 22:15Z launch
+  offset from the corridor centreline (km, + north) / half-width, every 1 deg from 119.5 W to 100.5 W:
+    -15/36 -13/38 -13/40 -8/37 -4/33 -2/29 +0/25 +9/29 +3/20 +5/20 +4/20 +2/20 +3/19 +2/19 +5/17 +6/19 +4/19 +1/20 -1/16 -2/11
+  re-shaped from T+22:24:03 (772 km to go, route/simulated x1.0000); the un-routed simulation ends at 26.038 N 96.399 W
+nominal vs official: transonic T+22:29:35 vs T+22:29:07, subsonic T+22:29:47 vs T+22:29:47, landing burn T+22:31:51 vs T+22:31:51, catch T+22:32:09 vs T+22:32:09

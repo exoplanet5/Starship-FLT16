@@ -1,0 +1,26 @@
+00:00:00	Liftoff
+00:00:58	Max Q (moment of peak aerodynamic stress on the rocket)
+00:02:18	Super Heavy MECO (most engines cut off)
+00:02:20	Hot-staging (Starship Raptor ignition and stage separation)
+00:02:25	Super Heavy boostback burn start
+00:03:02	Super Heavy boostback burn shutdown
+00:06:04	Super Heavy landing burn start
+00:06:29	Super Heavy landing burn shutdown and catch
+00:08:08	Starship engine cutoff
+00:25:56	Starship orbital insertion burn start
+00:26:16	Starship orbital insertion burn shutdown
+00:34:47	Payload deploy start
+01:15:10	Payload deploy complete
+01:27:36	Early Hawaii Return Check
+07:02:53	Mid Chile Return Check
+20:38:32	Final Hawaii Return Check
+21:35:27	Deorbit burn start
+21:35:37	Deorbit burn shutdown
+22:10:01	Starship entry
+22:29:07	Starship is transonic
+22:29:47	Starship is subsonic
+22:31:51	Landing burn start
+22:31:52	Landing flip
+22:32:01	Landing burn 3 to 2 engines
+22:32:08	Landing burn 2 to 1 engine
+22:32:09	Starship landing burn shutdown and catch
