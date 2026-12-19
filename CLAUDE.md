@@ -25,8 +25,8 @@ launch-page skill's `publish_page.py`, only when asked). Everything runs with `~
 - **Chile (19 Dec):** HYDROPAC 3737/26 (user), smaller than Flight 15's; it replaced NAVAREA XIV 358/26 (Flight 15 polygon, web copy). The landing point stays inside.
 - **Page appearance (user, 19 Dec):** a contingency descent is drawn only in its own mission; hazard areas stay in every mission. The nominal mission has no
   dashed contingency tracks or contingency splash events; contingency missions keep the dashed nominal return. The maps still show all five profiles.
-- **Not used:** HYDROPAC 3738/26, the NGA late-Hawaii warning (LNM 59523's polygon, 2032–2358Z). Offered to the user on 19 Dec; the model keeps the LNM.
-- **LNM 59523** (late Hawaii) runs to 0316Z, the close of the early-Hawaii window: earlier versions had 2032–2358Z. Its 20 Dec opening precedes the launch, so the model uses day +1.
+- **Late Hawaii = HYDROPAC 3738/26 (user, 19 Dec)**, 2032–2358Z from 21 Dec: its areas A and B (split at the dateline) are joined in `flt16_zones._joined`. It replaced
+  Coast Guard LNM 59523 (same area, 2032–0316Z), which stays in `navwarning/` for checks. Text from seahazards.com; first two lines rebuilt.
 - Contingency burns are Flight 15's model values moved with the insertion burn (−14 s). Payload for the no-insertion case is 46 t (24 satellites).
 - Tower 2 is at the position in LNM 60401 (25-59-49.1N 097-09-29.2W); the pad is drawn there too.
 - The page uses the template's refraction table (`meta.sunlight`), new since Flight 15.

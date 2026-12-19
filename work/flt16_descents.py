@@ -11,7 +11,7 @@ atmosphere, Newtonian belly-first aerodynamics with the Flight 14 angle of attac
             Flight 14's splashdown point north of Hawaii (HYDROPAC 3711/26)
   chile     mid-mission: orbit-7 burn at T+08:52:46 (Flight 14's plan, re-timed with the insertion burn), delta-v and bank solved for
             Flight 14's planned landing point in the South Pacific zone west of Chile (HYDROPAC 3737/26)
-  hawaii2   late Hawaii: orbit 16, the pass after the Starbase pass (LNM 59523 opens 23:32 after the earliest launch, one
+  hawaii2   late Hawaii: orbit 16, the pass after the Starbase pass (HYDROPAC 3738/26 opens 23:32 after the earliest launch, one
             orbit after the nominal entry): a Flight 14-like 69 m/s burn about one orbit after the nominal one, burn time and bank
             solved for Flight 14's splashdown point north-east of Hawaii, inside the area's eastern lobe
   indian    no insertion burn: ballistic coast from SECO with the payload aboard, bank steering to the middle of the Indian Ocean zone
@@ -99,7 +99,7 @@ def solve_chile():
     x = fit_point(lambda p: Sim16(p[0], p[1], 1e9, T_BURN_CHILE, st), ([0.069, 0.0], [0.065, -15.0]), CHILE14, ([0.02, -89], [0.15, 89]), [0.005, 10])
     return dict(dv=float(x[0]), sigma=float(x[1]), t_rev=1e9, t_burn=T_BURN_CHILE, lb_dur=LB_SEA_S)
 def solve_hawaii2():
-    """late Hawaii on orbit 16, the pass after the Starbase pass: LNM 59523 runs from Micronesia to north-east of Hawaii and
+    """late Hawaii on orbit 16, the pass after the Starbase pass: HYDROPAC 3738/26 runs from Micronesia to north-east of Hawaii and
     its window opens one orbit after the nominal entry, so the burn is the Flight 14-like 69 m/s burn about one nodal period after
     the nominal one; burn time and bank solved for Flight 14's splashdown point, which lies in the area's eastern lobe (the Final
     Hawaii Return Check at T+20:38:32 and the nominal deorbit opportunity precede it)"""

@@ -130,7 +130,7 @@ def global_map(center=None):
              (f'N Pacific      deorbit {fmt(TR["hawaii1"]["t_burn"])} (orbit 2)  splash {fmt(TR["hawaii1"]["t_splash"])}', WARN, False),
              (f'W of Chile     deorbit {fmt(TR["chile"]["t_burn"])} (orbit 7)  landing {fmt(TR["chile"]["t_splash"])}', OK, False),
              (f'NE of Hawaii   deorbit {fmt(TR["hawaii2"]["t_burn"])} (orbit 16) splash {fmt(TR["hawaii2"]["t_splash"])}', VIOLET, False),
-             ('areas: NAVAREA IV 2021 · HYDROPAC 3710, 3711, 3737 · LNM 59523, 60401 · NOTAM B5980, 81, 83', FGDIM, False)], x0=(0.010 if center is None else 0.57), y0=0.062, width=0.40, lh=0.024, fontsize=11*FS*1.1)
+             ('areas: NAVAREA IV 2021 · HYDROPAC 3710, 3711, 3737, 3738 · LNM 60401 · NOTAM B5980, 81, 83', FGDIM, False)], x0=(0.010 if center is None else 0.57), y0=0.062, width=0.40, lh=0.024, fontsize=11*FS*1.1)
     legend2(ax, [('ascent', ORANGE, 2.2, '-', None, False), ('coast', ORANGE, 1.6, (0, (3, 3)), None, False), ('orbit', STEEL, 0.9, '-', None, False), ('return to Starbase', INK, 2.0, '-', None, False),
                  ('contingency descent', WARN, 1.5, (0, (3, 3)), None, False), ('Sun 0°', SUN, 1.1, '-', None, False), ('Sun −12°', ACCENT, 1.0, '-', None, False), ('hazard area · window', WARN, 5, '-', None, False), ('splashdown', INK, 0, 'none', '*', True)],
             loc=('lower right' if center is None else 'upper left'), anchor=((1.0, 0.0) if center is None else (0.0, 1.0)))

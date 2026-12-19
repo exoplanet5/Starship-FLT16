@@ -91,7 +91,7 @@ Madre north of South Padre Island, out over the Gulf, and a turn south-west to t
 | HYDROPAC 3711/26 | North Pacific, Midway Islands | 2345–0316Z | T+2:45–6:16 |
 | HYDROPAC 3737/26 | South Pacific, French Polynesia to west of Chile | 0627–0952Z from 21 Dec | T+9:27–12:52 |
 | LNM 60401 | Laguna Madre, Padre Island, Gulf off Starbase | 1923–2229Z from 21 Dec | T+22:23–25:29 |
-| LNM 59523 | North Pacific, Micronesia to north-east of Hawaii | 2032–0316Z | T+23:32–30:16 |
+| HYDROPAC 3738/26 A, B | North Pacific, Micronesia to north-east of Hawaii | 2032–2358Z from 21 Dec | T+23:32–26:58 |
 | NOTAM B5983/26 MX3, B5981/26 MX4 | Mexico FIR, ship entry corridor | 1914Z, 1919Z to 2229Z from 21 Dec | T+22:14, 22:19 to 25:29 |
 | NOTAM B5980/26 MX6 | Mexico FIR, the Gulf south of the catch area | 1923–2229Z from 21 Dec | T+22:23–25:29 |
 

@@ -7,8 +7,9 @@ windows (HHMM UTC). Launch window 20 Dec 2026 21:00-22:15Z; backup days 21, 22 D
   HYDROPAC 3710/26          eastern Indian Ocean, no-insertion contingency                      2108-2330Z from 20 Dec
   HYDROPAC 3711/26          North Pacific, Midway Islands: early Hawaii, orbits 2-3             2345-0316Z from 20 Dec
   HYDROPAC 3737/26          South Pacific west of Chile: mid-mission, orbits 7-8                0627-0952Z from 21 Dec
-  LNM 59523                 North Pacific, Micronesia to north-east of Hawaii: late Hawaii,     2032-0316Z from 20 Dec
-                            the pass after the Starbase pass (orbit 16) and the next one
+  HYDROPAC 3738/26 A, B     North Pacific, Micronesia to north-east of Hawaii: late Hawaii,     2032-2358Z from 21 Dec
+                            the pass after the Starbase pass (orbit 16) and the next one; A and B, split at the dateline, are joined
+                            here into one area: the polygon of Coast Guard LNM 59523, which has 2032-0316Z
   NOTAM B5983/26 MX3        Mexico FIR: ship entry corridor, Pacific off Baja California to Chihuahua       1914-2229Z from 21 Dec
   NOTAM B5981/26 MX4        Mexico FIR: ship entry corridor, Chihuahua to the Rio Grande north-west of Laredo  1919-2229Z from 21 Dec
   NOTAM B5980/26 MX6        Mexico FIR: the Gulf just south of the catch area                                 1923-2229Z from 21 Dec
@@ -60,7 +61,13 @@ def read_notam(path):
         out.append(_area(f'NOTAM {num}', s, c, t0=t0, t1=t1, issued='', file=Path(path).name))
     return out
 
-AREAS = {a['name']: a for f, fn in [('NAVAREA-IV-2021-26', read_nga), ('HYDROPAC-3710-26', read_nga), ('HYDROPAC-3711-26', read_nga), ('HYDROPAC-3737-26', read_nga),
+def _joined(name, a, b):
+    """one area from two halves split at the dateline: the halves in 0..360 east longitude, merged along the shared edge"""
+    from shapely.ops import unary_union
+    p = unary_union([Polygon([(x % 360, y) for x, y in z['pts']]) for z in (a, b)]); assert p.geom_type == 'Polygon', name
+    pts = [(round(x, 6), round(y, 6)) for x, y in p.exterior.coords]
+    return dict(a, name=name, sub=None, poly=p, pts=pts, wrap=True)
+AREAS = {a['name']: a for f, fn in [('NAVAREA-IV-2021-26', read_nga), ('HYDROPAC-3710-26', read_nga), ('HYDROPAC-3711-26', read_nga), ('HYDROPAC-3737-26', read_nga), ('HYDROPAC-3738-26', read_nga),
                                     ('LNM-59523', read_lnm), ('LNM-60396', read_lnm), ('LNM-60401', read_lnm),
                                     ('NOTAM-B5980-26', read_notam), ('NOTAM-B5981-26', read_notam), ('NOTAM-B5982-26', read_notam), ('NOTAM-B5983-26', read_notam)] for a in fn(NAV/f)}
 # key: (notice, days from the launch date to the window's opening, published dates)
@@ -68,10 +75,11 @@ BACKUP = 'alternate 21, 22 Dec, 4-7 Jan'
 KEYS = {'launchA': ('NAVAREA IV 2021/26 A', 0, f'20 Dec, {BACKUP}'), 'launchB': ('NAVAREA IV 2021/26 B', 0, f'20 Dec, {BACKUP}'),
         'indian': ('HYDROPAC 3710/26', 0, 'daily 20-22 Dec, 4-7 Jan'), 'npac1': ('HYDROPAC 3711/26', 0, 'daily 20-22 Dec, 4-7 Jan'),
         'chile': ('HYDROPAC 3737/26', 1, 'daily 21-23 Dec, 5-8 Jan'),
-        'late': ('LNM 59523', 1, 'daily 20 Dec-8 Jan'),                   # the 20 Dec opening (20:32Z) precedes the launch window: a 20 Dec launch uses 21 Dec
+        'late': ('HYDROPAC 3738/26', 1, 'daily 21-23 Dec, 5-8 Jan'),
         'catch': ('LNM 60401', 1, '21, 22, 23 Dec, 5-8 Jan'),
         'mexMX3': ('NOTAM B5983/26 MX3', 1, '21, 22, 23 Dec, 5-8 Jan'), 'mexMX4': ('NOTAM B5981/26 MX4', 1, '21, 22, 23 Dec, 5-8 Jan'),
         'mexMX6': ('NOTAM B5980/26 MX6', 1, '21, 22, 23 Dec, 5-8 Jan')}
+AREAS['HYDROPAC 3738/26'] = _joined('HYDROPAC 3738/26', AREAS['HYDROPAC 3738/26 A'], AREAS['HYDROPAC 3738/26 B'])
 ZD = {k: dict(AREAS[n], day=d, dates=s) for k, (n, d, s) in KEYS.items()}          # ift14_fit-compatible zone dicts (poly, pts, wrap)
 
 def contains(z, lon, lat):
@@ -109,7 +117,7 @@ add('launchB', 'launch', 'Launch · area B', SUN, 'Launch hazard area B off Star
 add('indian', 'contingency', 'Indian Ocean · no insertion', DANGER, 'Suborbital contingency: no insertion burn, splashdown from the SECO coast (HYDROPAC 3710/26, 15 Dec 2026)')
 add('npac1', 'contingency', 'N Pacific · early Hawaii', WARN, 'Early-mission contingency: deorbit on orbit 2 (the window also covers orbit 3), splashdown north of Hawaii (HYDROPAC 3711/26, 15 Dec 2026)')
 add('chile', 'contingency', 'S Pacific · W of Chile', OK, 'Mid-mission contingency: deorbit on orbit 7 (the window also covers orbit 8), landing several hundred km west of Chile (HYDROPAC 3737/26, 13 Dec 2026)')
-add('late', 'contingency', 'N Pacific · late Hawaii', VIOLET, 'Late-mission contingency on orbit 16, the pass after the Starbase pass: entry from Micronesia to a splashdown north-east of Hawaii (Coast Guard LNM 59523; its daily window runs on to the close of the early-Hawaii window)')
+add('late', 'contingency', 'N Pacific · late Hawaii', VIOLET, 'Late-mission contingency on orbit 16, the pass after the Starbase pass: entry from Micronesia to a splashdown north-east of Hawaii (HYDROPAC 3738/26, areas A and B either side of the dateline, 13 Dec 2026; the same area as Coast Guard LNM 59523)')
 add('mexMX3', 'entry', 'Ship entry · Mexico MX3', CYAN, 'Ship return: entry corridor in the Mexico FIR, surface to unlimited, from the Pacific off Baja California across the peninsula, the Gulf of California and Sonora (NOTAM B5983/26, area MX3)')
 add('mexMX4', 'entry', 'Ship entry · Mexico MX4', CYAN, 'Ship return: entry corridor in the Mexico FIR, surface to unlimited, across Chihuahua and Coahuila to the Rio Grande north-west of Laredo (NOTAM B5981/26, area MX4)')
 add('mexMX6', 'landing', 'Ship catch · Mexico MX6', CYAN, 'Ship return: the Gulf just south of the catch area, in the Mexico FIR, surface to unlimited (NOTAM B5980/26, area MX6)')
@@ -123,6 +131,7 @@ def compare():
         if k15 not in Z15.ZD: continue
         a, b = ZD[k]['poly'], Z15.ZD[k15]['poly']; (o, c), _ = window_met(ZD[k]); (o5, c5), _ = Z15.window_met(Z15.ZD[k15]); h = lambda s: f'{int(s)//3600}:{int(s)%3600//60:02d}'
         print(f'{k:8s} {ZD[k]["name"]:21s} overlap {a.intersection(b).area/a.union(b).area*100:6.2f} %  only in F16 {a.difference(b).area:6.2f} deg2, only in F15 {b.difference(a).area:6.2f} deg2  window T+{h(o)}-{h(c)} (Flight 15 T+{h(o5)}-{h(c5)})')
+    p, q = AREAS['HYDROPAC 3738/26']['poly'], AREAS['LNM 59523']['poly']; print(f'HYDROPAC 3738/26 A+B = LNM 59523: {p.symmetric_difference(q).area:.6f} deg2 apart')
     for s in 'AB':
         o = 'B' if s == 'A' else 'A'          # the two notices letter the areas the other way round
         p, q = AREAS[f'NAVAREA IV 2021/26 {s}']['poly'], AREAS[f'LNM 60396 {o}']['poly']; print(f'NAVAREA IV 2021/26 {s} = LNM 60396 {o}: {p.equals(q)} ({p.symmetric_difference(q).area:.4f} deg2)')
