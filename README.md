@@ -2,20 +2,21 @@
 
 Pre-launch model of **Starship Flight 16**, which is to return both stages to the tower: Super Heavy at T+06:29
 and the ship at T+22:32:09, after about 14 orbits. Catching both would be a first; on Flight 15 only the ship was caught. Launch window 20 Dec 2026 21:00–22:15 UTC (15:00–16:15 CST), Pad 2; further attempts on 21 and
-22 Dec and from 4 Jan. Built from the official timeline (spacex.com, 16 Dec 2026), the Flight 16 hazard notices and the orbital
-plane that Flight 15 flew, with the [Flight 15 model](https://github.com/exoplanet5/Starship-FLT15)'s method.
+22 Dec and from 4 Jan. Built from the official timeline (spacex.com, 16 Dec 2026), the Flight 16 hazard notices (updated 19 Dec with the Mexican entry
+corridor and the Chile area) and the orbital plane that Flight 15 flew, with the [Flight 15 model](https://github.com/exoplanet5/Starship-FLT15)'s method.
 **A model from public information, not telemetry and not an official ephemeris.**
 
 ![Mission map](flt16_mission_map.png)
 
 **Interactive page:** https://exoplanet5.github.io/Starship-FLT16/ (or serve `docs/` locally with `python3 tools/serve.py`,
-then http://127.0.0.1:8770/). Five missions to choose from: the nominal return and the four ocean contingencies.
+then http://127.0.0.1:8770/). Five missions to choose from: the nominal return and the four ocean contingencies. A contingency descent is drawn only when that
+contingency is chosen; the hazard areas stay on in every mission, and a contingency also shows the nominal return as a dashed line.
 
 ## What is here
 
 | path | content |
 |---|---|
-| `docs/` | 3D page: ascent, Super Heavy return, 14 orbits, reentry and catch; the contingency descents as dashed tracks; hazard areas with windows; launch-time slider; MET playback; sky charts for any city or clicked point; synthetic TLE |
+| `docs/` | 3D page: ascent, Super Heavy return, 14 orbits, reentry and catch; each contingency descent in its own mission; all hazard areas with windows in every mission; launch-time slider; MET playback; sky charts for any city or clicked point; synthetic TLE |
 | `flt16_mission_map.png`, `flt16_mission_map_pacific.png` | global map, centred on Greenwich and on 150°W |
 | `flt16_catch_approach.png` | the return over northern Mexico and south Texas, with an inset of the final approach |
 | `flt16_tle.txt` | SGP4 TLE fitted to the model orbit for a 21:00Z launch (placeholder 99996, not observed) |
@@ -28,7 +29,7 @@ then http://127.0.0.1:8770/). Five missions to choose from: the nominal return a
 
 | | Flight 15 | Flight 16 |
 |---|---|---|
-| hazard areas | | the same polygons for the Indian Ocean, Midway, Chile, late Hawaii and the catch (99.9–100 % overlap); launch area A lost its far tip south of Cuba |
+| hazard areas | | the same polygons for the Indian Ocean, Midway, late Hawaii, the catch and the Mexican corridor (99.9–100 % overlap); the Chile area is smaller; launch area A lost its far tip south of Cuba |
 | windows after the launch window opens | | the same opening times |
 | insertion burn | T+26:10 | T+25:56 |
 | payload | 26 Starlink V3 | 24 Starlink V3 |
@@ -71,9 +72,11 @@ The landing points of the contingencies are Flight 14's, inside the Flight 16 ar
 T+22:29:35, 28 s after the official time. For a 21:00Z launch, the modeled descents reach their areas close to the opening of each window: early Hawaii
 66 s after it, Chile 30 s before it, late Hawaii 5 s before it.
 
-**Entry corridor over Mexico: a stand-in.** No Flight 16 notice for Mexico had been found on 16 Dec 2026; Flight 15's came out the day before its launch. The
-model follows Flight 15's corridor (NOTAM B4288/26, areas C2 and C3), drawn in grey on the page and the maps. The modeled ship is inside it
-from T+22:19:01 (120°W, 72 km) to T+22:25:39 (the Rio Grande, 53 km), within 15 km of its centreline.
+**Entry corridor over Mexico.** Mexican NOTAMs of 19 Dec close the corridor from the surface to unlimited: B5983/26 (area MX3, from the
+Pacific off Baja California to Chihuahua, from 1914Z), B5981/26 (MX4, on to the Rio Grande north-west of Laredo, from 1919Z) and B5980/26 (MX6,
+the Gulf just south of the catch area, from 1923Z), all to 2229Z. MX3 and MX4 are Flight 15's corridor C2 and C3 again, which the model had
+used as a stand-in, so the return did not need solving again. The modeled ship is inside the corridor from T+22:19:01 (120°W, 72 km) to
+T+22:25:39 (the Rio Grande, 53 km), within 15 km of its centreline, and reaches each area a few minutes after it opens (21:00Z launch).
 
 **Final approach.** East of 103.5°W the ground path is drawn rather than simulated: out of the corridor at the Rio Grande, across south Texas to the Laguna
 Madre north of South Padre Island, out over the Gulf, and a turn south-west to the tower. It is inside the catch area of LNM 60401 from T+22:27:33
@@ -86,12 +89,13 @@ Madre north of South Padre Island, out over the Gulf, and a turn south-west to t
 | NAVAREA IV 2021/26 A, B (= LNM 60396) | Gulf of America, Yucatán Channel, Caribbean; off Starbase | 2100–2255Z 20 Dec, alt. 21, 22 Dec, 4–7 Jan | T+0:00–1:55 |
 | HYDROPAC 3710/26 | eastern Indian Ocean | 2108–2330Z | T+0:08–2:30 |
 | HYDROPAC 3711/26 | North Pacific, Midway Islands | 2345–0316Z | T+2:45–6:16 |
-| NAVAREA XIV 358/26 | South Pacific, French Polynesia to west of Chile | 0627–0952Z from 21 Dec | T+9:27–12:52 |
+| HYDROPAC 3737/26 | South Pacific, French Polynesia to west of Chile | 0627–0952Z from 21 Dec | T+9:27–12:52 |
 | LNM 60401 | Laguna Madre, Padre Island, Gulf off Starbase | 1923–2229Z from 21 Dec | T+22:23–25:29 |
 | LNM 59523 | North Pacific, Micronesia to north-east of Hawaii | 2032–0316Z | T+23:32–30:16 |
-| NOTAM B4288/26 C2, C3 (**Flight 15**) | Mexico FIR, ship entry corridor | 1911–2229Z, re-timed | T+22:11–25:29 |
+| NOTAM B5983/26 MX3, B5981/26 MX4 | Mexico FIR, ship entry corridor | 1914Z, 1919Z to 2229Z from 21 Dec | T+22:14, 22:19 to 25:29 |
+| NOTAM B5980/26 MX6 | Mexico FIR, the Gulf south of the catch area | 1923–2229Z from 21 Dec | T+22:23–25:29 |
 
-NAVAREA XIV 358/26 was added from a web copy; see `navwarning/README.md`.
+Sources and the notices that are read but not drawn: `navwarning/README.md`.
 
 ## Limitations
 
@@ -100,7 +104,7 @@ NAVAREA XIV 358/26 was added from a web copy; see `navwarning/README.md`.
 - The ascent and booster profiles are shaped, not flown. Near the west tip of Cuba (T+7:02–7:50, at about 140 km) the modeled track runs up
   to 29 km north of launch area A.
 - The descents use one calibrated vehicle and constant-bank steering; SpaceX's guidance varies the bank. The real path can be anywhere
-  inside the corridor, and the corridor itself is Flight 15's. Overflight distances are indicative.
+  inside the published corridor. Overflight distances are indicative.
 - Each contingency window covers later passes that are not modeled.
 - Sunlight uses the refracted ray to the Sun's centre (DE440s, WGS-84); plume visibility, weather and extinction are not modeled.
 - The page was checked on one Mac's GPU and on software GL, at phone screen size only for phones.

@@ -83,12 +83,12 @@ def global_map(center=None):
             q = np.c_[lon + shift, pts[:, 1]]
             ax.add_patch(MPoly(q, closed=True, facecolor=z['color'], alpha=0.20, edgecolor='none', zorder=4)); ax.add_patch(MPoly(q, closed=True, facecolor='none', edgecolor=z['color'], alpha=0.95, lw=1.0, zorder=4))
     ZN = {z['key']: z for z in Z.ZONES}; win = lambda k: f"{ZN[k]['t0']}–{ZN[k]['t1']}Z"
-    lab(ax, float(Wf(-118.0)), 32.2, f"Flight 15 corridor  {win('mexC2')}", color=ZN['mexC2']['color'], ha='right', va='bottom')
+    lab(ax, float(Wf(-118.0)), 32.2, f"entry corridor · Mexico  {ZN['mexMX3']['t0']}/{ZN['mexMX4']['t0']}–{ZN['mexMX4']['t1']}Z", color=ZN['mexMX3']['color'], ha='right', va='bottom')
     ZL = {'launchA': (-95.5, 22.8, 'left', 'top', f"Launch · Gulf  {win('launchA')}"), 'indian': (60, -34.5, 'left', 'top', f"Indian Ocean · no insertion  {win('indian')}"),
           'npac1': (178, 34.5, 'right', 'bottom', f"North Pacific · early Hawaii, orbit 2  {win('npac1')}"),
           'late': (143, 10.5, 'right', 'top', f"North Pacific · late Hawaii, orbit 16  {win('late')}"),
           'chile': (-128, -18.0, 'left', 'bottom', f"S Pacific W of Chile · mid-mission, orbit 7  {win('chile')}")}
-    if center is not None: ZL['npac1'] = (-178, 34.5, 'center', 'bottom', ZL['npac1'][4]); ZL['indian'] = (72, -31.5, 'left', 'top', ZL['indian'][4]); ZL['late'] = (158, 5.0, 'left', 'top', ZL['late'][4])
+    if center is not None: ZL['npac1'] = (-178, 34.5, 'center', 'bottom', ZL['npac1'][4]); ZL['indian'] = (72, -31.5, 'left', 'top', ZL['indian'][4]); ZL['late'] = (171, 13.5, 'right', 'top', ZL['late'][4])
     for k, (x, y, ha, va, txt) in ZL.items():
         lab(ax, float(Wf(x)), y, txt, color=ZN[k]['color'], ha=ha, va=va, linespacing=1.25)
     t, lo, la = nominal_arrays(TR['hawaii2']['t_burn']); lo = Wf(lo)
@@ -130,7 +130,7 @@ def global_map(center=None):
              (f'N Pacific      deorbit {fmt(TR["hawaii1"]["t_burn"])} (orbit 2)  splash {fmt(TR["hawaii1"]["t_splash"])}', WARN, False),
              (f'W of Chile     deorbit {fmt(TR["chile"]["t_burn"])} (orbit 7)  landing {fmt(TR["chile"]["t_splash"])}', OK, False),
              (f'NE of Hawaii   deorbit {fmt(TR["hawaii2"]["t_burn"])} (orbit 16) splash {fmt(TR["hawaii2"]["t_splash"])}', VIOLET, False),
-             ('areas: NAVAREA IV 2021, XIV 358 · HYDROPAC 3710, 3711 · LNM 59523, 60401', FGDIM, False)], x0=(0.010 if center is None else 0.57), y0=0.062, width=0.40, lh=0.024, fontsize=11*FS*1.1)
+             ('areas: NAVAREA IV 2021 · HYDROPAC 3710, 3711, 3737 · LNM 59523, 60401 · NOTAM B5980, 81, 83', FGDIM, False)], x0=(0.010 if center is None else 0.57), y0=0.062, width=0.40, lh=0.024, fontsize=11*FS*1.1)
     legend2(ax, [('ascent', ORANGE, 2.2, '-', None, False), ('coast', ORANGE, 1.6, (0, (3, 3)), None, False), ('orbit', STEEL, 0.9, '-', None, False), ('return to Starbase', INK, 2.0, '-', None, False),
                  ('contingency descent', WARN, 1.5, (0, (3, 3)), None, False), ('Sun 0°', SUN, 1.1, '-', None, False), ('Sun −12°', ACCENT, 1.0, '-', None, False), ('hazard area · window', WARN, 5, '-', None, False), ('splashdown', INK, 0, 'none', '*', True)],
             loc=('lower right' if center is None else 'upper left'), anchor=((1.0, 0.0) if center is None else (0.0, 1.0)))
@@ -143,12 +143,14 @@ def approach_map():
     t_catch = T0 + np.timedelta64(int(T['catch']), 's')
     ext = (-120, -92, 20, 34); glon, glat, alt = draw_base(ax, ext, t_catch, grat=5, label_step=5); sun_lines(ax, glon, glat, alt)
     zc = next(z for z in Z.ZONES if z['key'] == 'catch'); zc_pts = np.array(zc['ring'])
+    z6 = np.array(next(z for z in Z.ZONES if z['key'] == 'mexMX6')['ring'])
     def catch_zone(a, lw=1.0):
+        a.add_patch(MPoly(z6, closed=True, facecolor=CYAN, alpha=0.12, edgecolor='none', zorder=4)); a.add_patch(MPoly(z6, closed=True, facecolor='none', edgecolor=CYAN, alpha=0.8, lw=lw*0.8, zorder=4))
         a.add_patch(MPoly(zc_pts, closed=True, facecolor=zc['color'], alpha=0.22, edgecolor='none', zorder=4)); a.add_patch(MPoly(zc_pts, closed=True, facecolor='none', edgecolor=zc['color'], alpha=0.95, lw=lw, zorder=4))
-    for k in ('mexC2', 'mexC3'):
-        q = np.array(next(z for z in Z.ZONES if z['key'] == k)['ring']); ax.add_patch(MPoly(q, closed=True, facecolor=Z.GREY, alpha=0.20, edgecolor='none', zorder=4)); ax.add_patch(MPoly(q, closed=True, facecolor='none', edgecolor=Z.GREY, alpha=0.95, lw=1.0, zorder=4))
-    zm = Z.ZD['mexC2']; zm_col = next(z for z in Z.ZONES if z['key'] == 'mexC2')['color']; lab(ax, -112.6, 30.2, f"Flight 15 entry corridor, stand-in (NOTAM B4288/26) · {zm['t0']}–{zm['t1']}Z re-timed", color=zm_col, ha='left', va='bottom')
-    catch_zone(ax); lab(ax, -96.25, 26.55, f"ship catch area\nLNM 60401\n{zc['t0']}–{zc['t1']}Z from 21 Dec", color=zc['color'], ha='left', va='bottom', linespacing=1.25)
+    for k in ('mexMX3', 'mexMX4'):
+        q = np.array(next(z for z in Z.ZONES if z['key'] == k)['ring']); ax.add_patch(MPoly(q, closed=True, facecolor=CYAN, alpha=0.20, edgecolor='none', zorder=4)); ax.add_patch(MPoly(q, closed=True, facecolor='none', edgecolor=CYAN, alpha=0.95, lw=1.0, zorder=4))
+    z3, z4 = Z.ZD['mexMX3'], Z.ZD['mexMX4']; lab(ax, -112.6, 30.2, f"entry corridor · NOTAM B5983/26 MX3 {z3['t0']}Z, B5981/26 MX4 {z4['t0']}Z, to {z4['t1']}Z from 21 Dec · SFC–UNL", color=CYAN, ha='left', va='bottom')
+    catch_zone(ax); lab(ax, -96.25, 26.55, f"ship catch area\nLNM 60401, NOTAM B5980/26 MX6\n{zc['t0']}–{zc['t1']}Z from 21 Dec", color=zc['color'], ha='left', va='bottom', linespacing=1.25)
     n = TR['nominal']; met = np.array(n['met']); lon = np.array(n['lon']); lat = np.array(n['lat']); al = np.array(n['alt']); sp = np.array(n['speed'])
     t_p = np.arange(T['deorb0'], T['catch'] + 600, 10.0); lo_p, la_p = orbit.lonlat(t_p/60, orbit.u_nominal(t_p/60)); plot_track(ax, lo_p, la_p, color=STEEL, lw=0.9, alpha=0.7, zorder=5)   # the pass, had the ship stayed in orbit
     plot_track(ax, lon, lat, color=INK, lw=2.2, alpha=0.95, zorder=6)
@@ -178,15 +180,15 @@ def approach_map():
     for name, (la_, lo_) in {'South Padre Island': (26.11, -97.17), 'Port Isabel': (26.07, -97.21), 'Brownsville': (25.90, -97.50), 'Harlingen': (26.19, -97.70), 'Raymondville': (26.48, -97.78), 'Port Mansfield': (26.55, -97.43)}.items():
         ins.plot(lo_, la_, 'o', ms=3*FS*1.2, mfc='#cfd6dd', mec='#05070a', mew=0.5, zorder=7); ins.text(lo_ + 0.012, la_ + 0.008, name, color='#e8eaed', fontsize=7.5*FS*1.15, path_effects=[HALO], zorder=9)
     ins.text(-97.33, 26.30, 'Laguna Madre', color='#9fb3c8', fontsize=7*FS*1.15, style='italic', rotation=68, ha='center', va='center', path_effects=[HALO], zorder=9)
-    ins.text(0.98, 0.97, 'final approach: over the Laguna Madre north of South Padre Island,\nout over the Gulf, final turn south-west to the tower\nship catch hazard area LNM 60401', transform=ins.transAxes, color=FG, fontsize=7.5*FS*1.15, va='top', ha='right', path_effects=[HALO], zorder=9)
+    ins.text(0.98, 0.97, 'final approach: over the Laguna Madre north of South Padre Island,\nout over the Gulf, final turn south-west to the tower\ncatch hazard areas LNM 60401 and, south of 26°N, NOTAM B5980/26 MX6', transform=ins.transAxes, color=FG, fontsize=7.5*FS*1.15, va='top', ha='right', path_effects=[HALO], zorder=9)
     for s in ins.spines.values(): s.set_edgecolor('#8899aa')
     hud(ax, [('RETURN TO STARBASE · model', FG, True),
              (f'deorbit burn {fmt(T["deorb0"])}  {SOL["nominal"]["dv"]*1000:.0f} m/s, bank {SOL["nominal"]["sigma"]:.0f}° south, {SOL["nominal"]["sigma2"]:.0f}° from {fmt(SOL["nominal"]["t_rev"])}', FG, False),
              (f'120 km {fmt(n["t_ei"])}   entry (80 km) {fmt(T["entry"])}   peak heating {fmt(n["peak_heating"])} {n["peak_heating_alt"]:.0f} km', FG, False),
              (f'max {n["max_g"]:.1f} g  transonic {fmt(T["transonic"])}  landing burn {fmt(T["lb"])}  catch {fmt(T["catch"])}', FG, False),
-             ('orbital pass ~400 km N of Starbase; the glide follows Flight 15\'s corridor', FGDIM, False),
+             ('orbital pass ~400 km N of Starbase; the glide follows the Mexican corridor', FGDIM, False),
              (f'east of {-D.START_LON:.1f}° W re-shaped to the published areas and approach', FGDIM, False)], x0=0.012, y0=0.495, width=0.37, lh=0.024, fontsize=11*FS*1.1)
-    legend2(ax, [('return glide (2-min marks: MET, height, Mach)', INK, 2.2, '-', None, False), ('orbital pass, no deorbit', STEEL, 0.9, '-', None, False), ('catch area', CYAN, 5, '-', None, False), ('Flight 15 corridor', Z.GREY, 5, '-', None, False),
+    legend2(ax, [('return glide (2-min marks: MET, height, Mach)', INK, 2.2, '-', None, False), ('orbital pass, no deorbit', STEEL, 0.9, '-', None, False), ('entry corridor · catch area', CYAN, 5, '-', None, False),
                  *([('Sun 0°', SUN, 1.1, '-', None, False)] if alt.min() < 0 < alt.max() else []), *([('Sun −12°', ACCENT, 1.0, '-', None, False)] if alt.min() < -12 < alt.max() else [])], loc='upper left', anchor=(0.0, 1.0))   # only contours inside the map
     credit_outside(fig)
     out = O.ROOT/'flt16_catch_approach.png'; fig.savefig(out, dpi=300, facecolor=BG); print('wrote', out)

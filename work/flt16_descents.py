@@ -4,13 +4,13 @@ atmosphere, Newtonian belly-first aerodynamics with the Flight 14 angle of attac
 
   nominal   deorbit burn T+21:35:27 (official); landing burn 18 s (official). Two stages: (1) delta-v, a constant bank and the orbit
             period scale solved for Tower 2 at the official catch time (this fixes the orbit for every descent); (2) with that
-            orbit, delta-v and a two-stage bank solved so that the path runs along the entry corridor over Mexico (Flight 15's NOTAM
-            B4288/26, areas C2 and C3: a stand-in until Flight 16's is published) and covers the routed distance to the tower by the
+            orbit, delta-v and a two-stage bank solved so that the path runs along the entry corridor over Mexico (NOTAMs B5983/26
+            and B5981/26, areas MX3 and MX4: Flight 15's C2 and C3 again) and covers the routed distance to the tower by the
             official catch time
   hawaii1   early Hawaii: orbit-2 burn at T+02:12:28 (Flight 14's T+02:12:00, re-timed with the insertion burn), solved for
             Flight 14's splashdown point north of Hawaii (HYDROPAC 3711/26)
   chile     mid-mission: orbit-7 burn at T+08:52:46 (Flight 14's plan, re-timed with the insertion burn), delta-v and bank solved for
-            Flight 14's planned landing point in the South Pacific zone west of Chile (NAVAREA XIV 358/26)
+            Flight 14's planned landing point in the South Pacific zone west of Chile (HYDROPAC 3737/26)
   hawaii2   late Hawaii: orbit 16, the pass after the Starbase pass (LNM 59523 opens 23:32 after the earliest launch, one
             orbit after the nominal entry): a Flight 14-like 69 m/s burn about one orbit after the nominal one, burn time and bank
             solved for Flight 14's splashdown point north-east of Hawaii, inside the area's eastern lobe
@@ -161,7 +161,7 @@ def nearby(met, lon, lat, alt):
     return near
 
 # ---- the entry corridor over Mexico and the final approach: the published areas and SpaceX's description laid over the simulated profile ----
-CORRIDOR = unary_union([Z.ZD['mexC2']['poly'], Z.ZD['mexC3']['poly']])     # Flight 15 NOTAM B4288/26: Pacific off Baja California (120.6 W) to the Rio Grande (99.9 W)
+CORRIDOR = unary_union([Z.ZD['mexMX3']['poly'], Z.ZD['mexMX4']['poly']])   # NOTAMs B5983/26, B5981/26: Pacific off Baja California (120.6 W) to the Rio Grande (99.9 W)
 CORR_LONS = np.arange(-119.5, -100.4, 1.0)
 def _cut(L): c = CORRIDOR.intersection(LineString([(L, 0), (L, 60)])); return c.bounds[1], c.bounds[3]
 CORR_EDGE = np.array([_cut(L) for L in CORR_LONS]); CORR_CEN = CORR_EDGE.mean(axis=1); CORR_HALF = (CORR_EDGE[:, 1] - CORR_EDGE[:, 0])*55.6   # km
@@ -269,7 +269,7 @@ if __name__ == '__main__':
         else: print(f"          never inside {Z.ZD[zk]['name']}")
         for n, q in tr['near'].items(): print(f"          near {n:24s} {q['km']:6.1f} km at {fmt(q['met'])}  alt {q['alt']:.1f} km")
     n = C['tracks']['nominal']; met, lon, lat, alt = map(np.array, (n['met'], n['lon'], n['lat'], n['alt']))
-    for zk in ('mexC2', 'mexC3'):
+    for zk in ('mexMX3', 'mexMX4', 'mexMX6'):
         z = Z.ZD[zk]; (a, b), (c, d) = Z.window_met(z)
         for t_in, t_out in Z.crossings(z, met, lon, lat):
             i, j = np.searchsorted(met, [t_in, t_out]); print(f"nominal in {z['name']} from {fmt(t_in)} ({lon[i]:.2f}, {lat[i]:.2f}, {alt[i]:.0f} km) to {fmt(t_out)} ({lon[j]:.2f}, {lat[j]:.2f}, {alt[j]:.0f} km); "
